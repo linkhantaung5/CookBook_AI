@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI 食譜結果</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- 共用主題樣式（和 reverse.html 一樣） -->
+  <link rel="stylesheet" href="css/index.css" />
+
+  <style>
+    body {
+      margin: 0;
+    }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 960px;
+      margin: 32px auto 40px;
+      padding: 24px 20px 32px;
+      background: var(--cream-2);
+      border: 3px solid var(--green);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      text-align: center;
+      font-size: clamp(26px, 2.4vw + 6px, 36px);
+      color: var(--green-deep);
+    }
+
+    .subtitle {
+      text-align: center;
+      color: var(--muted);
+      margin: 0 0 24px;
+      font-size: 14px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .card {
+      background: var(--cream-2);
+      border: 3px solid var(--green);
+      display: flex;
+      flex-direction: column;
+      padding: 16px 16px 18px;
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      gap: 10px;
+    }
+
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      color: var(--text);
+    }
+
+    .card-label {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 4px;
+      text-align: left;
+    }
+
+    .preview-wrapper {
+      margin-top: 10px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 3px solid var(--green);
+      background: var(--cream);
+      max-height: 280px;
+      display: none;
+    }
+
+    #previewImg {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+      max-height: 280px;
+    }
+
+    .small {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    .tag-list {
+      list-style: none;
+      padding-left: 0;
+      margin: 4px 0 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag-list li {
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 2px solid var(--green-deep);
+      background: var(--cream);
+      font-size: 12px;
+    }
+
+    .pill {
+      display: inline-flex;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 2px solid var(--green);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 4px;
+      background: var(--cream);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      justify-content: space-between;
+    }
+
+    .btn-primary {
+      margin-top: 14px;
+      width: 100%;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 2px solid var(--orange-deep);
+      background: var(--orange);
+      color: #2b241c;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 700;
+      box-shadow: 0 8px 16px rgba(239, 155, 36, 0.35);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.02);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 20px rgba(239, 155, 36, 0.45);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .status {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--muted);
+      min-height: 1.2em;
+      text-align: left;
+    }
+
+    .status.error {
+      color: #b42318;
+    }
+
+    /* ---- 右側：候選菜單（抄自 makerecipe.html） ---- */
+
+    .recipe-wrapper {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .recipe-form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .recipe-option {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 2px solid var(--green);
+      background: var(--cream);
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .recipe-option-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .recipe-option input[type="radio"] {
+      margin: 0;
+    }
+
+    .recipe-option-details {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(0, 0, 0, 0.16);
+      font-size: 12px;
+      color: var(--muted);
+      display: none;
+    }
+
+    .recipe-option-details-title {
+      color: yellow;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .recipe-option-details ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .recipe-option--selected {
+      background: var(--green);
+      color: var(--cream);
+    }
+
+    .recipe-option--selected .recipe-option-details {
+      display: block;
+      border-top-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .recipe-option--selected .recipe-option-details ul {
+      color: #fdf6e7;
+    }
+
+    @media (max-width: 900px) {
+      .recipe-box {
+        max-height: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav" role="navigation" aria-label="主導覽">
+      <a class="brand" href="#" aria-label="CookBook 首頁">
+        <span class="brand__logo" aria-hidden="true"></span>
+        <span>CookBook</span>
+      </a>
+      <nav class="nav__links">
+        <a class="nav__link" aria-current="page" href="./index.html">首頁</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="page">
+      <h1>AI 生成食譜結果</h1>
+      <p class="subtitle">
+        這裡會顯示你在上一頁勾選的食材所生成的菜式，請選一份加入 CookBook。
+      </p>
+
+      <div class="layout">
+        <!-- 左側：原始照片 + 選過的食材 -->
+        <section class="card">
+          <h2>1. 照片與食材</h2>
+          <p class="card-label">這是你在「料理食材辨識」頁面上傳的照片與勾選的食材。</p>
+
+          <div class="preview-wrapper" id="previewWrapper">
+            <img id="previewImg" alt="上一步驟的照片預覽" />
+          </div>
+
+          <p class="small">已選食材：</p>
+          <ul class="tag-list" id="ingredientTags"></ul>
+        </section>
+
+        <!-- 右側：AI 食譜候選（抄 makerecipe.html 的右格子） -->
+        <section class="card">
+          <div class="card-header">
+            <h2>AI 生成的食譜</h2>
+            <span class="pill">Gemini 輸出</span>
+          </div>
+
+          <div class="recipe-wrapper" id="recipeWrapper">
+            <form id="recipeForm" class="recipe-form">
+              <!-- 用 JS 塞候選食譜 radio -->
+            </form>
+
+            <button class="btn-primary" id="saveBtn" type="button" disabled>
+              加入 CookBook
+            </button>
+
+            <div class="status" id="saveStatus"></div>
+          </div>
+
+          <div class="status" id="pageStatus"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const previewWrapper = document.getElementById("previewWrapper");
+    const previewImg = document.getElementById("previewImg");
+    const ingredientTags = document.getElementById("ingredientTags");
+
+    const recipeWrapper = document.getElementById("recipeWrapper");
+    const recipeForm = document.getElementById("recipeForm");
+    const saveBtn = document.getElementById("saveBtn");
+    const saveStatus = document.getElementById("saveStatus");
+    const pageStatus = document.getElementById("pageStatus");
+
+    let aiCandidates = [];
+
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. 顯示上一頁的圖片
+      try {
+        const imgData = localStorage.getItem("reverseBase64Image");
+        if (imgData) {
+          previewImg.src = imgData;
+          previewWrapper.style.display = "block";
+        }
+      } catch (e) {
+        console.warn("讀取 reverseBase64Image 失敗：", e);
+      }
+
+      // 2. 顯示上一頁勾選的食材
+      ingredientTags.innerHTML = "";
+      try {
+        const selectedStr = localStorage.getItem("reverseSelectedIngredients");
+        if (selectedStr) {
+          const selected = JSON.parse(selectedStr) || [];
+          if (Array.isArray(selected) && selected.length > 0) {
+            selected.forEach((ing) => {
+              const li = document.createElement("li");
+              li.textContent = ing;
+              ingredientTags.appendChild(li);
+            });
+          } else {
+            const li = document.createElement("li");
+            li.textContent = "沒有讀到任何食材。";
+            ingredientTags.appendChild(li);
+          }
+        } else {
+          const li = document.createElement("li");
+          li.textContent = "尚未從上一頁儲存食材。";
+          ingredientTags.appendChild(li);
+        }
+      } catch (e) {
+        console.warn("解析 reverseSelectedIngredients 失敗：", e);
+        const li = document.createElement("li");
+        li.textContent = "食材資料解析失敗。";
+        ingredientTags.appendChild(li);
+      }
+
+      // 3. 讀取 AI 生成食譜候選（reverse.html 已經寫入 aiCandidates）
+      try {
+        const saved = localStorage.getItem("aiCandidates");
+        if (saved) {
+          aiCandidates = JSON.parse(saved) || [];
+        } else {
+          aiCandidates = [];
+        }
+      } catch (e) {
+        console.error("解析 aiCandidates 失敗：", e);
+        aiCandidates = [];
+      }
+
+      renderCandidates();
+    });
+
+    function renderCandidates() {
+      recipeForm.innerHTML = "";
+
+      if (!aiCandidates || aiCandidates.length === 0) {
+        recipeWrapper.style.display = "none";
+        saveBtn.disabled = true;
+        saveStatus.textContent = "";
+        pageStatus.textContent = "找不到 AI 生成的菜式資料，請回上一頁重新生成。";
+        pageStatus.classList.add("error");
+        return;
+      }
+
+      aiCandidates.forEach((item, index) => {
+        const label = document.createElement("label");
+        label.className = "recipe-option";
+
+        const name = item.name || "未命名料理 " + (index + 1);
+
+        // ingredients: 取 pages[0] 裡的 narrate
+        let ingredientsHtml = "<li>尚無食材資訊</li>";
+        if (item.pages && Array.isArray(item.pages[0]) && item.pages[0].length > 0) {
+          ingredientsHtml = item.pages[0]
+            .map((row) => {
+              const text = row && row.narrate ? row.narrate : "";
+              return text ? `<li>${text}</li>` : "";
+            })
+            .filter(Boolean)
+            .join("");
+          if (!ingredientsHtml) {
+            ingredientsHtml = "<li>尚無食材資訊</li>";
+          }
+        }
+
+        label.innerHTML = `
+          <div class="recipe-option-header">
+            <input type="radio" name="recipeChoice" value="${index}">
+            <span>${name}</span>
+          </div>
+          <div class="recipe-option-details">
+            <div class="recipe-option-details-title">使用材料（食材）：</div>
+            <ul>
+              ${ingredientsHtml}
+            </ul>
+          </div>
+        `;
+
+        recipeForm.appendChild(label);
+      });
+
+      recipeWrapper.style.display = "flex";
+      saveBtn.disabled = true;
+      saveStatus.textContent = "";
+      pageStatus.textContent = "";
+      pageStatus.classList.remove("error");
+    }
+
+    // radio 變動 → 套用選取樣式 + 啟用「加入 CookBook」
+    recipeForm.addEventListener("change", (e) => {
+      if (e.target.name === "recipeChoice") {
+        recipeForm.querySelectorAll(".recipe-option").forEach((label) => {
+          label.classList.remove("recipe-option--selected");
+        });
+
+        const selectedLabel = e.target.closest(".recipe-option");
+        if (selectedLabel) {
+          selectedLabel.classList.add("recipe-option--selected");
+        }
+
+        saveBtn.disabled = false;
+      }
+    });
+
+    // 按下「加入 CookBook」→ 寫入 localStorage 給 recipe.html 用
+    saveBtn.addEventListener("click", () => {
+      const checked = recipeForm.querySelector('input[name="recipeChoice"]:checked');
+      if (!checked) return;
+
+      const idx = Number(checked.value);
+      const chosen = aiCandidates[idx];
+
+      if (!chosen || !chosen.pages) {
+        saveStatus.textContent = "❌ 找不到選中的食譜內容。";
+        return;
+      }
+
+      try {
+        const cookbookData = {
+          pages: chosen.pages
+        };
+        localStorage.setItem("cookbook-data", JSON.stringify(cookbookData));
+        localStorage.setItem("cookbook-name", chosen.name || "");
+
+        saveStatus.textContent = "✅ 已寫入 CookBook，可以到 recipe.html 查看。";
+        window.location.assign("./recipe.html");
+      } catch (e) {
+        console.error(e);
+        saveStatus.textContent = "❌ 寫入 localStorage 失敗：" + e.message;
+      }
+    });
+  </script>
+</body>
+</html>

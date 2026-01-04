@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dish Ingredient Finder</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- 共用主題樣式：奶油底 + 綠 / 橘配色 + 格線背景 -->
+  <link rel="stylesheet" href="css/index.css" />
+
+  <!-- 這頁自己的細部排版（只負責佈局，不改整體配色變數） -->
+  <style>
+    body {
+      margin: 0;
+    }
+
+    .container {
+      /* 保留 index.css 的背景與字型設定，不另外覆蓋顏色 */
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 960px;
+      margin: 32px auto 40px;
+      padding: 24px 20px 32px;
+      background: var(--cream-2);
+      border: 3px solid var(--green);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      text-align: center;
+      font-size: clamp(26px, 2.4vw + 6px, 36px);
+      color: var(--green-deep);
+    }
+
+    .subtitle {
+      text-align: center;
+      color: var(--muted);
+      margin: 0 0 24px;
+      font-size: 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .card {
+      background: var(--cream-2);
+      border: 3px solid var(--green);
+      display: flex;
+      flex-direction: column;
+      padding: 16px 16px 18px;
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      gap: 10px;
+    }
+
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      color: var(--text);
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 4px;
+      display: block;
+      color: var(--text);
+    }
+
+    input[type="file"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 2px dashed var(--green);
+      background: var(--cream);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    input[type="file"]::file-selector-button {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 2px solid var(--orange-deep);
+      background: var(--orange);
+      color: #2b241c;
+      margin-right: 12px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .preview-wrapper {
+      margin-top: 10px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 3px solid var(--green);
+      background: var(--cream);
+      max-height: 280px;
+      display: none;
+    }
+
+    #preview {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+      max-height: 280px;
+    }
+
+    .small {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    button {
+      margin-top: 12px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 2px solid var(--orange-deep);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      background: linear-gradient(135deg, yellow, orange);
+      color: black;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.06s ease, box-shadow 0.06s ease, opacity 0.1s;
+      box-shadow: var(--shadow);
+    }
+
+    button:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 8px 8px 0 rgba(47, 86, 71, 0.4);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: default;
+      box-shadow: none;
+    }
+
+    #status {
+      display: block;
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    #status.error {
+      color: #b91c1c;
+    }
+
+    .pretty-list {
+      list-style: none;
+      padding-left: 6px;
+      margin-top: 4px;
+      margin-bottom: 0;
+      display: grid;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .pretty-list li {
+      background: var(--cream);
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 2px solid var(--green-deep);
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+    }
+
+    .pretty-list li::before {
+      content: "•";
+      color: var(--green-deep);
+      font-size: 16px;
+    }
+
+    .pill {
+      display: inline-flex;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 2px solid var(--green);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 4px;
+      background: var(--cream);
+    }
+
+    pre {
+      background: var(--cream);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: var(--radius);
+      font-size: 12px;
+      overflow-x: auto;
+      max-height: 260px;
+      border: 2px solid var(--green);
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 4px;
+      margin-bottom: 4px;
+    }
+
+    .row h2 {
+      margin: 0;
+      font-size: 16px;
+    }
+    /* 分頁樣式：系統判斷 / 手動選擇 */
+    .tabs {
+      display: inline-flex;
+      border-radius: 999px;
+      border: 2px solid var(--green);
+      padding: 0px;
+      background: var(--cream);
+      margin-bottom: 8px;
+      gap: 2px;
+    }
+
+    .tab {
+      border: none;
+      background: transparent;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--muted);
+      box-shadow: none;
+      margin-top: 0;
+    }
+    .tab:hover:not(:disabled) {
+      box-shadow: none;
+      transform: translateY(0px);
+    }
+    .tab:hover {
+      box-shadow: none;
+      transform: translateY(0px);
+    }
+
+    .tab--active {
+      background: var(--green);
+      color: var(--cream);
+    }
+
+    .tab-panel {
+      display: none;
+      margin-top: 4px;
+    }
+
+    .tab-panel--active {
+      display: block;
+    }
+
+    /* 手動選擇清單中的 checkbox 佈局 */
+    .manual-list li::before {
+      content: "";
+    }
+    .manual-list li {
+      padding:0 12px;
+    }
+    .check-row {
+      padding-top: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .check-row input[type="checkbox"] {
+      margin-top: 4px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--green-deep);
+    }
+
+    .check-row span {
+      flex: 1;
+    }
+
+    @media (max-width: 600px) {
+      .page {
+        margin: 16px auto 80px;
+        padding: 18px 14px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="nav" role="navigation" aria-label="主導覽">
+      <a class="brand" href="./index.html" aria-label="CookBook 首頁">
+        <span class="brand__logo" aria-hidden="true"></span>
+        <span>CookBook</span>
+      </a>
+      <nav class="nav__links">
+        <a class="nav__link" aria-current="page" href="./index.html">首頁</a>
+      </nav>
+    </div>
+  </header>
+<div class="container">
+  <div class="page">
+    <h1>料理食材辨識</h1>
+    <p class="subtitle">
+      上傳一道料理的照片，系統將透過 Gemini AI 自動推測最有可能的食材內容。
+    </p>
+
+      <div class="grid">
+        <!-- LEFT: upload card -->
+        <div class="card">
+          <h2>1. 上傳照片</h2>
+          <label for="imageInput">料理照片</label>
+          <input type="file" id="imageInput" accept="image/*" />
+
+          <div class="preview-wrapper" id="previewWrapper">
+            <img id="preview" alt="圖片預覽" />
+          </div>
+
+          <button id="analyzeBtn" disabled>
+            <span>開始分析食材</span>
+          </button>
+          <span id="status"></span>
+        </div>
+
+        <!-- RIGHT: results card -->
+        <div class="card">
+          <div class="row">
+            <h2>辨識結果</h2>
+            <span class="pill">Gemini</span>
+          </div>
+
+          <!-- 分頁標籤：像瀏覽器分頁 -->
+          <div class="tabs" role="tablist">
+            <button
+              type="button"
+              class="tab tab--active"
+              data-tab="system"
+              role="tab"
+              aria-selected="true"
+              aria-controls="tab-system"
+            >
+              系統判斷
+            </button>
+            <button
+              type="button"
+              class="tab"
+              data-tab="manual"
+              role="tab"
+              aria-selected="false"
+              aria-controls="tab-manual"
+            >
+              手動選擇
+            </button>
+          </div>
+
+          <!-- 系統判斷 tab -->
+          <div
+            class="tab-panel tab-panel--active"
+            id="tab-system"
+            role="tabpanel"
+          >
+            <ul id="ingredientList" class="pretty-list"></ul>
+            <p class="small">
+              若覺得系統判斷有誤，可切換上方「手動選擇」分頁調整。
+            </p>
+          </div>
+
+          <!-- 手動選擇 tab -->
+          <div class="tab-panel" id="tab-manual" role="tabpanel">
+            <p class="small">勾選你認為正確的食材：</p>
+            <ul id="manualList" class="pretty-list manual-list"></ul>
+            <p class="small">
+              已選擇：
+              <span id="selectedSummary">（尚未選擇）</span>
+            </p>
+          </div>
+
+          <button id="generateRecipeBtn" type="button">
+            用這些食材生成菜式
+          </button>
+          <p class="small" id="manualStatus"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const imageInput   = document.getElementById("imageInput");
+    const preview      = document.getElementById("preview");
+    const previewWrap  = document.getElementById("previewWrapper");
+    const analyzeBtn   = document.getElementById("analyzeBtn");
+    const statusEl     = document.getElementById("status");
+    const ingredientUl = document.getElementById("ingredientList");
+    const manualList   = document.getElementById("manualList");
+    const selectedSummary = document.getElementById("selectedSummary");
+
+    const tabButtons = document.querySelectorAll(".tab");
+    const tabPanels  = document.querySelectorAll(".tab-panel");
+
+    const generateRecipeBtn = document.getElementById("generateRecipeBtn");
+    const manualStatus      = document.getElementById("manualStatus");
+
+
+    let base64Image = null;
+    let systemIngredients = [];
+    let selectedIngredients = [];
+
+    // Tab 切換：系統判斷 / 手動選擇
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+
+        tabButtons.forEach((b) => {
+          b.classList.remove("tab--active");
+          b.setAttribute("aria-selected", "false");
+        });
+        btn.classList.add("tab--active");
+        btn.setAttribute("aria-selected", "true");
+
+        tabPanels.forEach((panel) => {
+          panel.classList.remove("tab-panel--active");
+        });
+        const panel = document.getElementById("tab-" + target);
+        if (panel) panel.classList.add("tab-panel--active");
+      });
+    });
+
+    function updateSelectedSummary() {
+      if (!selectedIngredients.length) {
+        selectedSummary.textContent = "（尚未選擇）";
+      } else {
+        selectedSummary.textContent = selectedIngredients.join("、");
+      }
+    }
+
+    // 手動選擇：監聽 checkbox 變化
+    manualList.addEventListener("change", (e) => {
+      if (e.target.classList.contains("manual-check")) {
+        const checked = manualList.querySelectorAll(
+          "input.manual-check:checked"
+        );
+        selectedIngredients = Array.from(checked).map((input) => input.value);
+        updateSelectedSummary();
+      }
+    });
+
+    // When user selects a file
+    imageInput.addEventListener("change", () => {
+      const file = imageInput.files[0];
+      statusEl.textContent = "";
+      statusEl.classList.remove("error");
+
+      if (!file) {
+        base64Image = null;
+        previewWrap.style.display = "none";
+        preview.src = "";
+        analyzeBtn.disabled = true;
+        ingredientUl.innerHTML = "";
+        manualList.innerHTML = "";
+        selectedIngredients = [];
+        updateSelectedSummary();
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        base64Image = e.target.result; // data:image/...;base64,....
+        preview.src = base64Image;
+        previewWrap.style.display = "block";
+        analyzeBtn.disabled = false;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    analyzeBtn.addEventListener("click", async () => {
+      if (!base64Image) {
+        statusEl.textContent = "請先選擇一張圖片。";
+        statusEl.classList.add("error");
+        return;
+      }
+
+      analyzeBtn.disabled = true;
+      statusEl.textContent = "AI 分析中，請稍候…";
+      statusEl.classList.remove("error");
+
+      ingredientUl.innerHTML = "";
+      manualList.innerHTML = "";
+      systemIngredients = [];
+      selectedIngredients = [];
+      updateSelectedSummary();
+
+      const prompt =
+  "你是一個食材辨識的 AI。請仔細觀察這張圖片中的料理，" +
+  "列出它的主要可食用食材（請使用繁體中文）。" +
+  "你只能回傳一段合法的 JSON，格式必須完全是：" +
+  '{"ingredients":["食材1","食材2",...]}';
+
+
+      try {
+        const res = await fetch("/analyze-image", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            base64Image,
+            prompt
+          })
+        });
+
+        if (!res.ok) {
+          throw new Error("Backend returned " + res.status);
+        }
+
+        const data = await res.json();
+        console.log("AI raw response:", data.response); // 原始內容只放在 console
+
+        if (!data.response) {
+          const li = document.createElement("li");
+          li.textContent = "模型沒有回傳內容。";
+          ingredientUl.appendChild(li);
+          statusEl.textContent = "";
+          return;
+        }
+
+        let parsed = null;
+        try {
+          parsed = JSON.parse(data.response);
+        } catch (e1) {
+          const cleaned = data.response
+            .replace(/```json/gi, "")
+            .replace(/```/g, "")
+            .trim();
+          try {
+            parsed = JSON.parse(cleaned);
+          } catch (e2) {
+            console.warn("Could not parse response as JSON:", e2);
+          }
+        }
+
+        ingredientUl.innerHTML = "";
+        manualList.innerHTML = "";
+        systemIngredients = [];
+        selectedIngredients = [];
+
+        if (parsed && Array.isArray(parsed.ingredients)) {
+          systemIngredients = parsed.ingredients.slice();
+
+          // 系統判斷 tab：顯示純文字食材
+          systemIngredients.forEach((ing) => {
+            const li = document.createElement("li");
+            li.textContent = ing;
+            ingredientUl.appendChild(li);
+          });
+
+          // 手動選擇 tab：顯示 checkbox
+          systemIngredients.forEach((ing) => {
+            const li = document.createElement("li");
+            li.innerHTML = `
+              <label class="check-row">
+                <input type="checkbox" class="manual-check" value="${ing}">
+                <span>${ing}</span>
+              </label>
+            `;
+            manualList.appendChild(li);
+          });
+
+          // 預設全部勾選
+          const allChecks = manualList.querySelectorAll("input.manual-check");
+          allChecks.forEach((input) => {
+            input.checked = true;
+          });
+          selectedIngredients = systemIngredients.slice();
+          updateSelectedSummary();
+
+          statusEl.textContent = "";
+        } else {
+          const li = document.createElement("li");
+          li.textContent = "無法從模型回應中解析出食材清單。";
+          ingredientUl.appendChild(li);
+          statusEl.textContent = "";
+        }
+      } catch (err) {
+        console.error(err);
+        statusEl.textContent = "呼叫後端時發生錯誤：" + err.message;
+        statusEl.classList.add("error");
+      } finally {
+        analyzeBtn.disabled = false;
+      }
+    });
+    generateRecipeBtn.addEventListener("click", async () => {
+      manualStatus.textContent = "";
+      manualStatus.classList.remove("error");
+
+      if (!selectedIngredients.length) {
+        manualStatus.textContent = "請先在上方勾選至少一個食材。";
+        manualStatus.classList.add("error");
+        return;
+      }
+
+      try {
+        // ✅ 先把目前選到的食材與圖片存起來，給新頁面用
+        try {
+          localStorage.setItem(
+            "reverseSelectedIngredients",
+            JSON.stringify(selectedIngredients)
+          );
+          if (base64Image) {
+            localStorage.setItem("reverseBase64Image", base64Image);
+          }
+        } catch (e) {
+          console.warn("寫入 reverseSelectedIngredients / reverseBase64Image 失敗：", e);
+        }
+
+        manualStatus.textContent = "正在用這些食材生成菜式…";
+        generateRecipeBtn.disabled = true;
+
+        const res = await fetch("/make-recipe-from-ingredients", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            // 直接把使用者勾選的食材陣列送給後端
+            
+            ingredients: selectedIngredients,
+            base64Image:base64Image
+          })
+        });
+
+        const data = await res.json().catch(() => {
+          throw new Error("後端沒有回傳有效的 JSON");
+        });
+
+        if (!res.ok) {
+          throw new Error(data.error || ("HTTP " + res.status));
+        }
+
+        if (!Array.isArray(data.candidates) || data.candidates.length === 0) {
+          throw new Error("AI 沒有產生任何菜式");
+        }
+
+        // 將生成好的菜式候選存到 localStorage
+        localStorage.setItem(
+          "aiCandidates",
+          JSON.stringify(data.candidates)
+        );
+
+        manualStatus.textContent = "✅ 已用選定食材生成菜式，將切換到 AI 食譜頁面。";
+
+        // ✅ 改成跳到新的頁面（例如 reverse-recipes.html）
+        window.location.href = "reverse-recipes.html";
+      } catch (err) {
+        console.error(err);
+        manualStatus.textContent = "❌ 生成菜式失敗：" + err.message;
+        manualStatus.classList.add("error");
+      } finally {
+        generateRecipeBtn.disabled = false;
+      }
+    });
+
+  </script>
+</body>
+</html>

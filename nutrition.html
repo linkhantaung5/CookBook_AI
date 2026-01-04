@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>知道你在吃什麼｜營養成分分析</title>
+
+  <style>
+    /* ===== Theme / 變數：對齊 index.css ===== */
+    :root {
+      --cream: #fbf1d3;
+      --cream-2: #fff6df;
+      --grid: rgba(0, 0, 0, 0.06);
+      --text: #2d2a26;
+      --muted: #5c574f;
+      --green: #3a6b57;
+      --green-deep: #2f5647;
+      --orange: #f5b53f;
+      --orange-deep: #ef9b24;
+      --radius: 0;
+      --shadow: 6px 6px 0 0 rgba(47, 86, 71, 0.35);
+      --container: 1120px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px}
+    .brand__logo{width:28px;height:28px;background:linear-gradient(0deg,var(--orange),var(--orange-deep));}
+    .nav__links{display:flex;gap:18px}
+    .nav__link{padding:8px 12px;color:var(--green);border:2px solid transparent}
+    .nav__link[aria-current="page"], .nav__link:hover{color:var(--cream);background:var(--green);border-color:var(--green)}
+    header {
+      position: sticky;
+      top: 0;
+      background: var(--cream);
+      border-bottom: 3px solid var(--green);
+      z-index: 10;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .nav__links { display: flex; gap: 10px; }
+    .nav a { color: var(--green); text-decoration: none; padding: 8px 12px; border: 2px solid transparent; }
+    .nav a[aria-current="page"], .nav a:hover { background: var(--green); color: var(--cream); border-color: var(--green); }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto,
+        Noto Sans TC, "PingFang TC", "Heiti TC", sans-serif;
+      color: var(--text);
+
+      /* 奶油色格子背景（跟 index.css 類似） */
+      background-color: var(--cream);
+      background-image:
+        linear-gradient(#0000 63px, var(--grid) 64px),
+        linear-gradient(90deg, #0000 63px, var(--grid) 64px);
+      background-size: 64px 64px;
+      
+      justify-content: center;
+    }
+    .container{display: flex;}
+    .page {
+      width: 100%;
+      max-width: var(--container);
+      padding: 32px 16px 48px;
+      margin-inline: auto;
+      
+    }
+
+    .page-title {
+      margin: 0 0 8px;
+      text-align: center;
+      font-size: clamp(24px, 2.3vw + 8px, 32px);
+    }
+
+    .page-subtitle {
+      text-align: center;
+      color: var(--muted);
+      margin: 0 0 24px;
+      font-size: 14px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 880px) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .card {
+      background: var(--cream-2);
+      border: 3px solid var(--green);
+      box-shadow: var(--shadow);
+      padding: 18px 18px 20px;
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card h2 {
+      margin: 0 0 4px;
+      font-size: 18px;
+    }
+
+    .card-label {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 4px;
+      text-align: left;
+    }
+
+    input[type="file"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 2px dashed var(--green);
+      background: var(--cream);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    input[type="file"]::file-selector-button {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 2px solid var(--green-deep);
+      background: var(--green);
+      color: var(--cream-2);
+      margin-right: 10px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .preview {
+      margin-top: 10px;
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid var(--green);
+      background: var(--cream);
+      display: none;
+    }
+
+    .preview img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .btn-primary {
+      margin-top: 14px;
+      width: 100%;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 2px solid var(--orange-deep);
+      background: var(--orange);
+      color: #2b241c;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 700;
+      box-shadow: 0 8px 16px rgba(239, 155, 36, 0.35);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.02);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 20px rgba(239, 155, 36, 0.45);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .status {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--muted);
+      min-height: 1.2em;
+      text-align: left;
+    }
+
+    .status.error {
+      color: #b42318;
+    }
+
+    .pill {
+      display: inline-flex;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 2px solid var(--green);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--green);
+      margin-left: auto;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      justify-content: space-between;
+    }
+
+    .recipe-box {
+      white-space: pre-wrap;
+      line-height: 1.6;
+      font-size: 14px;
+      color: var(--text);
+      flex: 1;
+      overflow-y: auto;
+      max-height: 360px;
+    }
+
+    .recipe-wrapper {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+    /* 候選菜名列表（表單）樣式 */
+    .recipe-form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    /* 整個選項卡片 */
+    .recipe-option {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 2px solid var(--green);
+      background: var(--cream);
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    /* 上面那行：radio + 菜名 */
+    .recipe-option-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* 裡面的 radio */
+    .recipe-option input[type="radio"] {
+      margin: 0;
+    }
+
+    /* 下拉的「使用材料」區塊 */
+    .recipe-option-details {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(0, 0, 0, 0.16);
+      font-size: 12px;
+      color: var(--muted);
+      display: none; /* 預設收起 */
+    }
+
+    .recipe-option-details-title {
+      color: yellow;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .recipe-option-details ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    /* 被選到時：顏色反轉 + 展開 */
+    .recipe-option--selected {
+      background: var(--green);
+      color: var(--cream);
+    }
+
+    .recipe-option--selected .recipe-option-details {
+      display: block;
+    }
+
+    .recipe-option--selected .recipe-option-details {
+      border-top-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .recipe-option--selected .recipe-option-details ul {
+      /* 讓子項文字也跟著變亮一點 */
+      color: #fdf6e7;
+    }
+
+    @media (max-width: 880px) {
+      .recipe-box {
+        max-height: none;
+      }
+    }
+
+    /* ===== Nutrition result ===== */
+    textarea {
+      width: 100%;
+      min-height: 140px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 2px solid var(--green);
+      background: var(--cream);
+      color: var(--text);
+      resize: vertical;
+      line-height: 1.5;
+      font-size: 14px;
+      outline: none;
+    }
+    textarea:focus {
+      box-shadow: 0 0 0 4px rgba(88, 165, 92, 0.18);
+    }
+    .btn-secondary{
+      width: 100%;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 2px solid var(--green-deep);
+      background: var(--cream);
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 520px){
+      .row-2{ grid-template-columns: 1fr; }
+    }
+    .field label{
+      display:block;
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 6px;
+    }
+    .field input[type="text"], .field input[type="number"]{
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 2px solid var(--green);
+      background: var(--cream);
+      color: var(--text);
+      outline: none;
+    }
+    .field input[type="text"]:focus, .field input[type="number"]:focus{
+      box-shadow: 0 0 0 4px rgba(88, 165, 92, 0.18);
+    }
+    .result-box{
+      border: 2px solid var(--green);
+      border-radius: 14px;
+      background: var(--cream);
+      padding: 12px;
+      min-height: 120px;
+      overflow: auto;
+    }
+    .result-head{
+      display:flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .result-head h3{
+      margin:0;
+      font-size: 18px;
+    }
+    .muted{ color: var(--muted); font-size: 13px; }
+    .stats{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 10px 0 12px;
+    }
+    @media (max-width: 520px){
+      .stats{ grid-template-columns: 1fr; }
+    }
+    .stat{
+      border: 2px dashed rgba(0,0,0,0.18);
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: rgba(255,255,255,0.35);
+    }
+    .stat h4{ margin:0 0 6px; font-size: 14px; }
+    .kv{
+      display:grid;
+      grid-template-columns: 1fr auto;
+      gap: 6px 10px;
+      font-size: 13px;
+    }
+    .kv div{ padding: 2px 0; }
+    table{
+      width:100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td{
+      padding: 8px 6px;
+      border-bottom: 1px solid rgba(0,0,0,0.12);
+      vertical-align: top;
+      text-align: left;
+    }
+    th{ color: var(--muted); font-weight: 700; }
+    .assumptions{
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .pill{
+      transition: transform .12s ease, background-color .12s ease;
+      cursor: pointer;
+      background:transparent;
+    }
+
+    .pill:hover{
+      transform: translateY(-1px);
+      background: #2f5647;
+      color:white;
+    }
+    .gauge-wrap{
+      margin: 10px 0 18px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap: 8px;
+    }
+    .gauge-svg{
+      width: min(380px, 100%);
+      height: auto;
+      display:block;
+    }
+    .gauge-labels{
+      width: min(380px, 100%);
+      display:flex;
+      justify-content:space-between;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .gauge-score{
+      font-weight: 700;
+      color: var(--green);
+    }
+
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="nav" role="navigation" aria-label="主導覽">
+      <a class="brand" href="./index.html" aria-label="CookBook 首頁">
+        <span class="brand__logo" aria-hidden="true"></span>
+        <span>CookBook</span>
+      </a>
+      <nav class="nav__links">
+        <a class="nav__link" href="./index.html">首頁</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="page">
+      <h1 class="page-title">知道你在吃什麼：營養成分分析 🥗</h1>
+      <p class="page-subtitle">
+        依食材清單（可選加上料理照片）估算熱量與三大營養素。結果為估算值，會在 assumptions 說明假設。
+      </p>
+
+      <div class="layout">
+        <!-- 左側：輸入 -->
+        <section class="card">
+          <div class="card-header">
+            <h2>1. 提供食材</h2>
+            <button
+              id="clearBtn"
+              type="button"
+              class="pill"
+              style="cursor: pointer;font-size: small;"
+              title="清空左側輸入"
+            >
+              清空
+            </button>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="dishNameInput">料理名稱（可選）</label>
+              <input id="dishNameInput" type="text" placeholder="例如：番茄炒蛋" />
+            </div>
+            <div class="field">
+              <label for="servingsInput">份數（可選）</label>
+              <input id="servingsInput" type="number" min="1" value="1" />
+            </div>
+          </div>
+
+          <p class="card-label">食材清單（建議含份量，如：雞蛋 2 顆、番茄 1 顆、鹽 1/4 小匙）</p>
+          <textarea id="ingredientsText" placeholder="每行一個食材也可以：&#10;雞蛋 2 顆&#10;番茄 1 顆&#10;橄欖油 1 大匙"></textarea>
+
+          <button class="btn-secondary" id="fillFromCookbook" type="button">
+            從 CookBook 自動帶入目前食譜食材
+          </button>
+
+          <p class="card-label">（可選）上傳料理照片輔助估算：</p>
+          <input type="file" id="imageInput" accept="image/*" />
+
+          <div class="preview" id="previewArea">
+            <img id="previewImg" alt="預覽圖片" />
+          </div>
+
+          <button class="btn-primary" id="analyzeBtn" disabled>
+            分析營養成分
+          </button>
+
+          <div class="status" id="status"></div>
+        </section>
+
+        <!-- 右側：結果 -->
+        <section class="card">
+          <div class="card-header">
+            <h2>營養分析結果</h2>
+            <span class="pill">Gemini 輸出</span>
+          </div>
+
+          <div class="result-box" id="result">
+            <div class="result-head">
+              <h3 id="dishNameDisplay">（未命名）</h3>
+              <div class="muted">模型：<span id="modelUsed"></span></div>
+            </div>
+
+            <div class="muted">
+              份數：<span id="servingsDisplay"></span>｜
+              信心度：<span id="confidence"></span>
+            </div>
+
+            <div class="stats">
+              <div class="stat">
+                <h4>總計（totals）</h4>
+                <div class="kv">
+                  <div>熱量</div><div id="tCalories"></div>
+                  <div>蛋白質</div><div id="tProtein"></div>
+                  <div>脂肪</div><div id="tFat"></div>
+                  <div>碳水</div><div id="tCarbs"></div>
+                  <div>纖維</div><div id="tFiber"></div>
+                  <div>糖</div><div id="tSugar"></div>
+                  <div>鈉</div><div id="tSodium"></div>
+                </div>
+              </div>
+
+              <div class="stat">
+                <h4>每份（perServing）</h4>
+                <div class="kv">
+                  <div>熱量</div><div id="pCalories"></div>
+                  <div>蛋白質</div><div id="pProtein"></div>
+                  <div>脂肪</div><div id="pFat"></div>
+                  <div>碳水</div><div id="pCarbs"></div>
+                  <div>纖維</div><div id="pFiber"></div>
+                  <div>糖</div><div id="pSugar"></div>
+                  <div>鈉</div><div id="pSodium"></div>
+                </div>
+              </div>
+            </div>
+
+            <h4>健康指標（估算）</h4>
+            <div class="gauge-wrap" aria-label="健康指標">
+              <svg id="healthGauge" class="gauge-svg" viewBox="0 0 200 120" role="img" aria-label="健康度量表">
+                <!-- 背景軌道 -->
+                <path id="gaugeTrack" d="" fill="none" stroke="rgba(0,0,0,0.12)" stroke-width="16" stroke-linecap="round"></path>
+
+                <!-- 三段色帶 -->
+                <g id="gaugeSegments"></g>
+
+                <!-- 指針 -->
+                <g id="gaugeNeedleGroup" style="transform-origin: 100px 100px; transform: rotate(0deg); transition: transform .18s ease;">
+                  <line id="gaugeNeedle" x1="100" y1="100" x2="170" y2="100" stroke="rgba(0,0,0,0.85)" stroke-width="3" />
+                </g>
+                <circle cx="100" cy="100" r="6" fill="rgba(0,0,0,0.85)"></circle>
+              </svg>
+
+              <div class="gauge-labels" aria-hidden="true">
+                <span>健康</span><span>少食</span><span>不健康</span>
+              </div>
+
+              <div class="gauge-score" id="healthScoreText">—</div>
+            </div>
+
+            <details class="score-rule" style="font-weight:600; margin:  6px 0 14px; border: 1px solid #2f5647; border-radius: 5px; padding:4px;">
+              <summary style="cursor:pointer; user-select:none;">
+                計分方法（點開查看）
+              </summary>
+
+              <div style="margin-top:10px; line-height:1.55;">
+                <p style="margin:0 0 8px;">
+                  分數範圍：<b>0–100</b>，以「每份（per serving）」估算。起始分數 <b>100</b>，依下表加減分，最後限制在 0–100。
+                </p>
+
+                <div style="overflow-x:auto;">
+                  <table style="width:100%; border-collapse:collapse; font-size:14px;">
+                    <thead>
+                      <tr>
+                        <th style="text-align:left; padding:8px; border-bottom:1px solid rgba(0,0,0,.12);">項目</th>
+                        <th style="text-align:left; padding:8px; border-bottom:1px solid rgba(0,0,0,.12);">觸發條件（每份）</th>
+                        <th style="text-align:left; padding:8px; border-bottom:1px solid rgba(0,0,0,.12);">計算公式</th>
+                        <th style="text-align:left; padding:8px; border-bottom:1px solid rgba(0,0,0,.12);">上限</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td style="padding:8px; border-bottom:1px solid rgba(0,0,0,.08);">熱量 (kcal)</td>
+                        <td style="padding:8px; border-bottom:1px solid rgba(0,0,0,.08);">&gt; 500</td>
+                        <td style="padding:8px; border-bottom:1px solid rgba(0,0,0,.08);"><code>(caloriesKcal − 500) / 8</code>（扣分）</td>
+                        <td style="padding:8px; border-bottom:1px solid rgba(0,0,0,.08);">最多扣 35</td>
+                      </tr>
+                      <tr>
+                        <td style="padding:8px; border-bottom:1px solid rgba(0,0,0,.08);">糖 (g)</td>
+                        <td style="padding:8px; border-bottom:1px solid rgba(0,0,0,.08);">&gt; 12</td>
+                        <td style="padding:8px; border-bottom:1px solid rgba(0,0,0,.08);"><code>(sugarG − 12) × 2</code>（扣分）</td>
+                        <td style="padding:8px; border-bottom:1px solid rgba(0,0,0,.08);">最多扣 25</td>
+                      </tr>
+                      <tr>
+                        <td style="padding:8px; border-bottom:1px solid rgba(0,0,0,.08);">鈉 (mg)</td>
+                        <td style="padding:8px; border-bottom:1px solid rgba(0,0,0,.08);">&gt; 700</td>
+                        <td style="padding:8px; border-bottom:1px solid rgba(0,0,0,.08);"><code>(sodiumMg − 700) / 20</code>（扣分）</td>
+                        <td style="padding:8px; border-bottom:1px solid rgba(0,0,0,.08);">最多扣 25</td>
+                      </tr>
+                      <tr>
+                        <td style="padding:8px; border-bottom:1px solid rgba(0,0,0,.08);">膳食纖維 (g)</td>
+                        <td style="padding:8px; border-bottom:1px solid rgba(0,0,0,.08);">任意</td>
+                        <td style="padding:8px; border-bottom:1px solid rgba(0,0,0,.08);"><code>fiberG × 2</code>（加分）</td>
+                        <td style="padding:8px; border-bottom:1px solid rgba(0,0,0,.08);">最多加 10</td>
+                      </tr>
+                      <tr>
+                        <td style="padding:8px;">蛋白質 (g)</td>
+                        <td style="padding:8px;">任意</td>
+                        <td style="padding:8px;"><code>proteinG / 4</code>（加分）</td>
+                        <td style="padding:8px;">最多加 10</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <p style="margin:10px 0 0;">
+                  區間判讀：<b>≥ 67</b>＝健康（綠）｜<b>34–66</b>＝少食（黃）｜<b>&lt; 34</b>＝不健康（紅）
+                </p>
+              </div>
+            </details>
+
+
+            <h4>逐項食材（估算）</h4>
+            <table>
+              <thead>
+                <tr><th>食材</th><th>份量</th><th>熱量</th><th>蛋白質</th><th>脂肪</th><th>碳水</th></tr>
+              </thead>
+              <tbody id="ingredientsTbody"></tbody>
+            </table>
+
+            <h4>assumptions（估算假設）</h4>
+            <div id="assumptionsBox"></div>
+
+            <h4>warnings</h4>
+            <div id="warningsBox"></div>
+
+            <pre id="rawJson" style="display:none"></pre>
+          </div>
+
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/nutrition.js"></script>
+</body>
+</html>

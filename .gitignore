@@ -1,0 +1,27 @@
+# secrets
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
+client_secret*.json
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# mac
+.DS_Store
+
+# logs
+*.log
+
+# node (if any)
+node_modules/
+
+# build artifacts
+dist/
+build/
+

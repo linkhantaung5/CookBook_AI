@@ -1,0 +1,1930 @@
+[
+  {
+    "id": 1,
+    "name": "番茄炒雞腿丁",
+    "estimatedCost": 60,
+    "servings": 3,
+    "duration": 11,
+    "tags": [
+      "省錢",
+      "快速",
+      "家常"
+    ],
+    "summary": "以常備食材做成的「番茄炒雞腿丁」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 2,
+    "name": "番茄炒豬梅花片",
+    "estimatedCost": 70,
+    "servings": 4,
+    "duration": 12,
+    "tags": [
+      "省錢",
+      "快速",
+      "在地"
+    ],
+    "summary": "以常備食材做成的「番茄炒豬梅花片」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 3,
+    "name": "番茄炒牛腩條",
+    "estimatedCost": 80,
+    "servings": 2,
+    "duration": 13,
+    "tags": [
+      "省錢",
+      "快速",
+      "家常"
+    ],
+    "summary": "以常備食材做成的「番茄炒牛腩條」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 4,
+    "name": "番茄炒嫩豆腐",
+    "estimatedCost": 90,
+    "servings": 3,
+    "duration": 14,
+    "tags": [
+      "省錢",
+      "快速",
+      "在地"
+    ],
+    "summary": "以常備食材做成的「番茄炒嫩豆腐」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 5,
+    "name": "番茄炒茄子段",
+    "estimatedCost": 100,
+    "servings": 4,
+    "duration": 15,
+    "tags": [
+      "省錢",
+      "快速",
+      "家常"
+    ],
+    "summary": "以常備食材做成的「番茄炒茄子段」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 6,
+    "name": "番茄炒高麗菜",
+    "estimatedCost": 110,
+    "servings": 2,
+    "duration": 16,
+    "tags": [
+      "省錢",
+      "快速",
+      "在地"
+    ],
+    "summary": "以常備食材做成的「番茄炒高麗菜」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 7,
+    "name": "番茄炒南瓜塊",
+    "estimatedCost": 120,
+    "servings": 3,
+    "duration": 17,
+    "tags": [
+      "省錢",
+      "快速",
+      "家常"
+    ],
+    "summary": "以常備食材做成的「番茄炒南瓜塊」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 8,
+    "name": "番茄炒雞腿排",
+    "estimatedCost": 130,
+    "servings": 4,
+    "duration": 18,
+    "tags": [
+      "省錢",
+      "快速",
+      "在地"
+    ],
+    "summary": "以常備食材做成的「番茄炒雞腿排」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 9,
+    "name": "番茄炒鮮菇",
+    "estimatedCost": 140,
+    "servings": 2,
+    "duration": 19,
+    "tags": [
+      "省錢",
+      "快速",
+      "家常"
+    ],
+    "summary": "以常備食材做成的「番茄炒鮮菇」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 10,
+    "name": "番茄炒鯛魚片",
+    "estimatedCost": 150,
+    "servings": 3,
+    "duration": 20,
+    "tags": [
+      "省錢",
+      "快速",
+      "在地"
+    ],
+    "summary": "以常備食材做成的「番茄炒鯛魚片」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 11,
+    "name": "蒜香雞腿丁",
+    "estimatedCost": 160,
+    "servings": 4,
+    "duration": 21,
+    "tags": [
+      "省錢",
+      "快速",
+      "家常"
+    ],
+    "summary": "以常備食材做成的「蒜香雞腿丁」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 12,
+    "name": "蒜香豬梅花片",
+    "estimatedCost": 170,
+    "servings": 2,
+    "duration": 22,
+    "tags": [
+      "省錢",
+      "快速",
+      "在地"
+    ],
+    "summary": "以常備食材做成的「蒜香豬梅花片」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 13,
+    "name": "蒜香牛腩條",
+    "estimatedCost": 180,
+    "servings": 3,
+    "duration": 23,
+    "tags": [
+      "省錢",
+      "快速",
+      "家常"
+    ],
+    "summary": "以常備食材做成的「蒜香牛腩條」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 14,
+    "name": "蒜香嫩豆腐",
+    "estimatedCost": 190,
+    "servings": 4,
+    "duration": 24,
+    "tags": [
+      "省錢",
+      "快速",
+      "在地"
+    ],
+    "summary": "以常備食材做成的「蒜香嫩豆腐」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 15,
+    "name": "蒜香茄子段",
+    "estimatedCost": 50,
+    "servings": 2,
+    "duration": 25,
+    "tags": [
+      "省錢",
+      "快速",
+      "家常"
+    ],
+    "summary": "以常備食材做成的「蒜香茄子段」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 16,
+    "name": "蒜香高麗菜",
+    "estimatedCost": 60,
+    "servings": 3,
+    "duration": 26,
+    "tags": [
+      "省錢",
+      "快速",
+      "在地"
+    ],
+    "summary": "以常備食材做成的「蒜香高麗菜」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 17,
+    "name": "蒜香南瓜塊",
+    "estimatedCost": 70,
+    "servings": 4,
+    "duration": 27,
+    "tags": [
+      "省錢",
+      "快速",
+      "家常"
+    ],
+    "summary": "以常備食材做成的「蒜香南瓜塊」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 18,
+    "name": "蒜香雞腿排",
+    "estimatedCost": 80,
+    "servings": 2,
+    "duration": 28,
+    "tags": [
+      "省錢",
+      "快速",
+      "在地"
+    ],
+    "summary": "以常備食材做成的「蒜香雞腿排」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 19,
+    "name": "蒜香鮮菇",
+    "estimatedCost": 90,
+    "servings": 3,
+    "duration": 29,
+    "tags": [
+      "省錢",
+      "快速",
+      "家常"
+    ],
+    "summary": "以常備食材做成的「蒜香鮮菇」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 20,
+    "name": "蒜香鯛魚片",
+    "estimatedCost": 100,
+    "servings": 4,
+    "duration": 10,
+    "tags": [
+      "省錢",
+      "快速",
+      "在地"
+    ],
+    "summary": "以常備食材做成的「蒜香鯛魚片」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 21,
+    "name": "紅燒雞腿丁",
+    "estimatedCost": 110,
+    "servings": 2,
+    "duration": 11,
+    "tags": [
+      "省錢",
+      "快速",
+      "家常"
+    ],
+    "summary": "以常備食材做成的「紅燒雞腿丁」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 22,
+    "name": "紅燒豬梅花片",
+    "estimatedCost": 120,
+    "servings": 3,
+    "duration": 12,
+    "tags": [
+      "省錢",
+      "快速",
+      "在地"
+    ],
+    "summary": "以常備食材做成的「紅燒豬梅花片」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 23,
+    "name": "紅燒牛腩條",
+    "estimatedCost": 130,
+    "servings": 4,
+    "duration": 13,
+    "tags": [
+      "省錢",
+      "快速",
+      "家常"
+    ],
+    "summary": "以常備食材做成的「紅燒牛腩條」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 24,
+    "name": "紅燒嫩豆腐",
+    "estimatedCost": 140,
+    "servings": 2,
+    "duration": 14,
+    "tags": [
+      "省錢",
+      "快速",
+      "在地"
+    ],
+    "summary": "以常備食材做成的「紅燒嫩豆腐」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 25,
+    "name": "紅燒茄子段",
+    "estimatedCost": 150,
+    "servings": 3,
+    "duration": 15,
+    "tags": [
+      "省錢",
+      "快速",
+      "家常"
+    ],
+    "summary": "以常備食材做成的「紅燒茄子段」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 26,
+    "name": "紅燒高麗菜",
+    "estimatedCost": 160,
+    "servings": 4,
+    "duration": 16,
+    "tags": [
+      "省錢",
+      "快速",
+      "在地"
+    ],
+    "summary": "以常備食材做成的「紅燒高麗菜」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 27,
+    "name": "紅燒南瓜塊",
+    "estimatedCost": 170,
+    "servings": 2,
+    "duration": 17,
+    "tags": [
+      "省錢",
+      "快速",
+      "家常"
+    ],
+    "summary": "以常備食材做成的「紅燒南瓜塊」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 28,
+    "name": "紅燒雞腿排",
+    "estimatedCost": 180,
+    "servings": 3,
+    "duration": 18,
+    "tags": [
+      "省錢",
+      "快速",
+      "在地"
+    ],
+    "summary": "以常備食材做成的「紅燒雞腿排」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 29,
+    "name": "紅燒鮮菇",
+    "estimatedCost": 190,
+    "servings": 4,
+    "duration": 19,
+    "tags": [
+      "省錢",
+      "快速",
+      "家常"
+    ],
+    "summary": "以常備食材做成的「紅燒鮮菇」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 30,
+    "name": "紅燒鯛魚片",
+    "estimatedCost": 50,
+    "servings": 2,
+    "duration": 20,
+    "tags": [
+      "省錢",
+      "快速",
+      "在地"
+    ],
+    "summary": "以常備食材做成的「紅燒鯛魚片」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 31,
+    "name": "清蒸雞腿丁",
+    "estimatedCost": 60,
+    "servings": 3,
+    "duration": 21,
+    "tags": [
+      "省錢",
+      "快速",
+      "家常"
+    ],
+    "summary": "以常備食材做成的「清蒸雞腿丁」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 32,
+    "name": "清蒸豬梅花片",
+    "estimatedCost": 70,
+    "servings": 4,
+    "duration": 22,
+    "tags": [
+      "省錢",
+      "快速",
+      "在地"
+    ],
+    "summary": "以常備食材做成的「清蒸豬梅花片」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 33,
+    "name": "清蒸牛腩條",
+    "estimatedCost": 80,
+    "servings": 2,
+    "duration": 23,
+    "tags": [
+      "省錢",
+      "快速",
+      "家常"
+    ],
+    "summary": "以常備食材做成的「清蒸牛腩條」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 34,
+    "name": "清蒸嫩豆腐",
+    "estimatedCost": 90,
+    "servings": 3,
+    "duration": 24,
+    "tags": [
+      "省錢",
+      "快速",
+      "在地"
+    ],
+    "summary": "以常備食材做成的「清蒸嫩豆腐」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 35,
+    "name": "清蒸茄子段",
+    "estimatedCost": 100,
+    "servings": 4,
+    "duration": 25,
+    "tags": [
+      "省錢",
+      "快速",
+      "家常"
+    ],
+    "summary": "以常備食材做成的「清蒸茄子段」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 36,
+    "name": "清蒸高麗菜",
+    "estimatedCost": 110,
+    "servings": 2,
+    "duration": 26,
+    "tags": [
+      "省錢",
+      "快速",
+      "在地"
+    ],
+    "summary": "以常備食材做成的「清蒸高麗菜」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 37,
+    "name": "清蒸南瓜塊",
+    "estimatedCost": 120,
+    "servings": 3,
+    "duration": 27,
+    "tags": [
+      "省錢",
+      "快速",
+      "家常"
+    ],
+    "summary": "以常備食材做成的「清蒸南瓜塊」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 38,
+    "name": "清蒸雞腿排",
+    "estimatedCost": 130,
+    "servings": 4,
+    "duration": 28,
+    "tags": [
+      "省錢",
+      "快速",
+      "在地"
+    ],
+    "summary": "以常備食材做成的「清蒸雞腿排」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 39,
+    "name": "清蒸鮮菇",
+    "estimatedCost": 140,
+    "servings": 2,
+    "duration": 29,
+    "tags": [
+      "省錢",
+      "快速",
+      "家常"
+    ],
+    "summary": "以常備食材做成的「清蒸鮮菇」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 40,
+    "name": "清蒸鯛魚片",
+    "estimatedCost": 150,
+    "servings": 3,
+    "duration": 10,
+    "tags": [
+      "省錢",
+      "快速",
+      "在地"
+    ],
+    "summary": "以常備食材做成的「清蒸鯛魚片」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 41,
+    "name": "咖哩雞腿丁",
+    "estimatedCost": 160,
+    "servings": 4,
+    "duration": 11,
+    "tags": [
+      "省錢",
+      "快速",
+      "家常"
+    ],
+    "summary": "以常備食材做成的「咖哩雞腿丁」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 42,
+    "name": "咖哩豬梅花片",
+    "estimatedCost": 170,
+    "servings": 2,
+    "duration": 12,
+    "tags": [
+      "省錢",
+      "快速",
+      "在地"
+    ],
+    "summary": "以常備食材做成的「咖哩豬梅花片」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 43,
+    "name": "咖哩牛腩條",
+    "estimatedCost": 180,
+    "servings": 3,
+    "duration": 13,
+    "tags": [
+      "省錢",
+      "快速",
+      "家常"
+    ],
+    "summary": "以常備食材做成的「咖哩牛腩條」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 44,
+    "name": "咖哩嫩豆腐",
+    "estimatedCost": 190,
+    "servings": 4,
+    "duration": 14,
+    "tags": [
+      "省錢",
+      "快速",
+      "在地"
+    ],
+    "summary": "以常備食材做成的「咖哩嫩豆腐」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 45,
+    "name": "咖哩茄子段",
+    "estimatedCost": 50,
+    "servings": 2,
+    "duration": 15,
+    "tags": [
+      "省錢",
+      "快速",
+      "家常"
+    ],
+    "summary": "以常備食材做成的「咖哩茄子段」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 46,
+    "name": "咖哩高麗菜",
+    "estimatedCost": 60,
+    "servings": 3,
+    "duration": 16,
+    "tags": [
+      "省錢",
+      "快速",
+      "在地"
+    ],
+    "summary": "以常備食材做成的「咖哩高麗菜」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 47,
+    "name": "咖哩南瓜塊",
+    "estimatedCost": 70,
+    "servings": 4,
+    "duration": 17,
+    "tags": [
+      "省錢",
+      "快速",
+      "家常"
+    ],
+    "summary": "以常備食材做成的「咖哩南瓜塊」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 48,
+    "name": "咖哩雞腿排",
+    "estimatedCost": 80,
+    "servings": 2,
+    "duration": 18,
+    "tags": [
+      "省錢",
+      "快速",
+      "在地"
+    ],
+    "summary": "以常備食材做成的「咖哩雞腿排」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 49,
+    "name": "咖哩鮮菇",
+    "estimatedCost": 90,
+    "servings": 3,
+    "duration": 19,
+    "tags": [
+      "省錢",
+      "快速",
+      "家常"
+    ],
+    "summary": "以常備食材做成的「咖哩鮮菇」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 50,
+    "name": "咖哩鯛魚片",
+    "estimatedCost": 100,
+    "servings": 4,
+    "duration": 20,
+    "tags": [
+      "省錢",
+      "快速",
+      "在地"
+    ],
+    "summary": "以常備食材做成的「咖哩鯛魚片」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 51,
+    "name": "蔥爆雞腿丁",
+    "estimatedCost": 110,
+    "servings": 2,
+    "duration": 21,
+    "tags": [
+      "省錢",
+      "快速",
+      "家常"
+    ],
+    "summary": "以常備食材做成的「蔥爆雞腿丁」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 52,
+    "name": "蔥爆豬梅花片",
+    "estimatedCost": 120,
+    "servings": 3,
+    "duration": 22,
+    "tags": [
+      "省錢",
+      "快速",
+      "在地"
+    ],
+    "summary": "以常備食材做成的「蔥爆豬梅花片」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 53,
+    "name": "蔥爆牛腩條",
+    "estimatedCost": 130,
+    "servings": 4,
+    "duration": 23,
+    "tags": [
+      "省錢",
+      "快速",
+      "家常"
+    ],
+    "summary": "以常備食材做成的「蔥爆牛腩條」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 54,
+    "name": "蔥爆嫩豆腐",
+    "estimatedCost": 140,
+    "servings": 2,
+    "duration": 24,
+    "tags": [
+      "省錢",
+      "快速",
+      "在地"
+    ],
+    "summary": "以常備食材做成的「蔥爆嫩豆腐」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 55,
+    "name": "蔥爆茄子段",
+    "estimatedCost": 150,
+    "servings": 3,
+    "duration": 25,
+    "tags": [
+      "省錢",
+      "快速",
+      "家常"
+    ],
+    "summary": "以常備食材做成的「蔥爆茄子段」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 56,
+    "name": "蔥爆高麗菜",
+    "estimatedCost": 160,
+    "servings": 4,
+    "duration": 26,
+    "tags": [
+      "省錢",
+      "快速",
+      "在地"
+    ],
+    "summary": "以常備食材做成的「蔥爆高麗菜」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 57,
+    "name": "蔥爆南瓜塊",
+    "estimatedCost": 170,
+    "servings": 2,
+    "duration": 27,
+    "tags": [
+      "省錢",
+      "快速",
+      "家常"
+    ],
+    "summary": "以常備食材做成的「蔥爆南瓜塊」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 58,
+    "name": "蔥爆雞腿排",
+    "estimatedCost": 180,
+    "servings": 3,
+    "duration": 28,
+    "tags": [
+      "省錢",
+      "快速",
+      "在地"
+    ],
+    "summary": "以常備食材做成的「蔥爆雞腿排」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 59,
+    "name": "蔥爆鮮菇",
+    "estimatedCost": 190,
+    "servings": 4,
+    "duration": 29,
+    "tags": [
+      "省錢",
+      "快速",
+      "家常"
+    ],
+    "summary": "以常備食材做成的「蔥爆鮮菇」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 60,
+    "name": "蔥爆鯛魚片",
+    "estimatedCost": 50,
+    "servings": 2,
+    "duration": 10,
+    "tags": [
+      "省錢",
+      "快速",
+      "在地"
+    ],
+    "summary": "以常備食材做成的「蔥爆鯛魚片」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 61,
+    "name": "椒鹽雞腿丁",
+    "estimatedCost": 60,
+    "servings": 3,
+    "duration": 11,
+    "tags": [
+      "省錢",
+      "快速",
+      "家常"
+    ],
+    "summary": "以常備食材做成的「椒鹽雞腿丁」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 62,
+    "name": "椒鹽豬梅花片",
+    "estimatedCost": 70,
+    "servings": 4,
+    "duration": 12,
+    "tags": [
+      "省錢",
+      "快速",
+      "在地"
+    ],
+    "summary": "以常備食材做成的「椒鹽豬梅花片」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 63,
+    "name": "椒鹽牛腩條",
+    "estimatedCost": 80,
+    "servings": 2,
+    "duration": 13,
+    "tags": [
+      "省錢",
+      "快速",
+      "家常"
+    ],
+    "summary": "以常備食材做成的「椒鹽牛腩條」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 64,
+    "name": "椒鹽嫩豆腐",
+    "estimatedCost": 90,
+    "servings": 3,
+    "duration": 14,
+    "tags": [
+      "省錢",
+      "快速",
+      "在地"
+    ],
+    "summary": "以常備食材做成的「椒鹽嫩豆腐」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 65,
+    "name": "椒鹽茄子段",
+    "estimatedCost": 100,
+    "servings": 4,
+    "duration": 15,
+    "tags": [
+      "省錢",
+      "快速",
+      "家常"
+    ],
+    "summary": "以常備食材做成的「椒鹽茄子段」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 66,
+    "name": "椒鹽高麗菜",
+    "estimatedCost": 110,
+    "servings": 2,
+    "duration": 16,
+    "tags": [
+      "省錢",
+      "快速",
+      "在地"
+    ],
+    "summary": "以常備食材做成的「椒鹽高麗菜」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 67,
+    "name": "椒鹽南瓜塊",
+    "estimatedCost": 120,
+    "servings": 3,
+    "duration": 17,
+    "tags": [
+      "省錢",
+      "快速",
+      "家常"
+    ],
+    "summary": "以常備食材做成的「椒鹽南瓜塊」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 68,
+    "name": "椒鹽雞腿排",
+    "estimatedCost": 130,
+    "servings": 4,
+    "duration": 18,
+    "tags": [
+      "省錢",
+      "快速",
+      "在地"
+    ],
+    "summary": "以常備食材做成的「椒鹽雞腿排」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 69,
+    "name": "椒鹽鮮菇",
+    "estimatedCost": 140,
+    "servings": 2,
+    "duration": 19,
+    "tags": [
+      "省錢",
+      "快速",
+      "家常"
+    ],
+    "summary": "以常備食材做成的「椒鹽鮮菇」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 70,
+    "name": "椒鹽鯛魚片",
+    "estimatedCost": 150,
+    "servings": 3,
+    "duration": 20,
+    "tags": [
+      "省錢",
+      "快速",
+      "在地"
+    ],
+    "summary": "以常備食材做成的「椒鹽鯛魚片」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 71,
+    "name": "三杯雞腿丁",
+    "estimatedCost": 160,
+    "servings": 4,
+    "duration": 21,
+    "tags": [
+      "省錢",
+      "快速",
+      "家常"
+    ],
+    "summary": "以常備食材做成的「三杯雞腿丁」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 72,
+    "name": "三杯豬梅花片",
+    "estimatedCost": 170,
+    "servings": 2,
+    "duration": 22,
+    "tags": [
+      "省錢",
+      "快速",
+      "在地"
+    ],
+    "summary": "以常備食材做成的「三杯豬梅花片」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 73,
+    "name": "三杯牛腩條",
+    "estimatedCost": 180,
+    "servings": 3,
+    "duration": 23,
+    "tags": [
+      "省錢",
+      "快速",
+      "家常"
+    ],
+    "summary": "以常備食材做成的「三杯牛腩條」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 74,
+    "name": "三杯嫩豆腐",
+    "estimatedCost": 190,
+    "servings": 4,
+    "duration": 24,
+    "tags": [
+      "省錢",
+      "快速",
+      "在地"
+    ],
+    "summary": "以常備食材做成的「三杯嫩豆腐」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 75,
+    "name": "三杯茄子段",
+    "estimatedCost": 50,
+    "servings": 2,
+    "duration": 25,
+    "tags": [
+      "省錢",
+      "快速",
+      "家常"
+    ],
+    "summary": "以常備食材做成的「三杯茄子段」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 76,
+    "name": "三杯高麗菜",
+    "estimatedCost": 60,
+    "servings": 3,
+    "duration": 26,
+    "tags": [
+      "省錢",
+      "快速",
+      "在地"
+    ],
+    "summary": "以常備食材做成的「三杯高麗菜」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 77,
+    "name": "三杯南瓜塊",
+    "estimatedCost": 70,
+    "servings": 4,
+    "duration": 27,
+    "tags": [
+      "省錢",
+      "快速",
+      "家常"
+    ],
+    "summary": "以常備食材做成的「三杯南瓜塊」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 78,
+    "name": "三杯雞腿排",
+    "estimatedCost": 80,
+    "servings": 2,
+    "duration": 28,
+    "tags": [
+      "省錢",
+      "快速",
+      "在地"
+    ],
+    "summary": "以常備食材做成的「三杯雞腿排」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 79,
+    "name": "三杯鮮菇",
+    "estimatedCost": 90,
+    "servings": 3,
+    "duration": 29,
+    "tags": [
+      "省錢",
+      "快速",
+      "家常"
+    ],
+    "summary": "以常備食材做成的「三杯鮮菇」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 80,
+    "name": "三杯鯛魚片",
+    "estimatedCost": 100,
+    "servings": 4,
+    "duration": 10,
+    "tags": [
+      "省錢",
+      "快速",
+      "在地"
+    ],
+    "summary": "以常備食材做成的「三杯鯛魚片」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 81,
+    "name": "味噌煮雞腿丁",
+    "estimatedCost": 110,
+    "servings": 2,
+    "duration": 11,
+    "tags": [
+      "省錢",
+      "快速",
+      "家常"
+    ],
+    "summary": "以常備食材做成的「味噌煮雞腿丁」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 82,
+    "name": "味噌煮豬梅花片",
+    "estimatedCost": 120,
+    "servings": 3,
+    "duration": 12,
+    "tags": [
+      "省錢",
+      "快速",
+      "在地"
+    ],
+    "summary": "以常備食材做成的「味噌煮豬梅花片」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 83,
+    "name": "味噌煮牛腩條",
+    "estimatedCost": 130,
+    "servings": 4,
+    "duration": 13,
+    "tags": [
+      "省錢",
+      "快速",
+      "家常"
+    ],
+    "summary": "以常備食材做成的「味噌煮牛腩條」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 84,
+    "name": "味噌煮嫩豆腐",
+    "estimatedCost": 140,
+    "servings": 2,
+    "duration": 14,
+    "tags": [
+      "省錢",
+      "快速",
+      "在地"
+    ],
+    "summary": "以常備食材做成的「味噌煮嫩豆腐」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 85,
+    "name": "味噌煮茄子段",
+    "estimatedCost": 150,
+    "servings": 3,
+    "duration": 15,
+    "tags": [
+      "省錢",
+      "快速",
+      "家常"
+    ],
+    "summary": "以常備食材做成的「味噌煮茄子段」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 86,
+    "name": "味噌煮高麗菜",
+    "estimatedCost": 160,
+    "servings": 4,
+    "duration": 16,
+    "tags": [
+      "省錢",
+      "快速",
+      "在地"
+    ],
+    "summary": "以常備食材做成的「味噌煮高麗菜」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 87,
+    "name": "味噌煮南瓜塊",
+    "estimatedCost": 170,
+    "servings": 2,
+    "duration": 17,
+    "tags": [
+      "省錢",
+      "快速",
+      "家常"
+    ],
+    "summary": "以常備食材做成的「味噌煮南瓜塊」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 88,
+    "name": "味噌煮雞腿排",
+    "estimatedCost": 180,
+    "servings": 3,
+    "duration": 18,
+    "tags": [
+      "省錢",
+      "快速",
+      "在地"
+    ],
+    "summary": "以常備食材做成的「味噌煮雞腿排」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 89,
+    "name": "味噌煮鮮菇",
+    "estimatedCost": 190,
+    "servings": 4,
+    "duration": 19,
+    "tags": [
+      "省錢",
+      "快速",
+      "家常"
+    ],
+    "summary": "以常備食材做成的「味噌煮鮮菇」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 90,
+    "name": "味噌煮鯛魚片",
+    "estimatedCost": 50,
+    "servings": 2,
+    "duration": 20,
+    "tags": [
+      "省錢",
+      "快速",
+      "在地"
+    ],
+    "summary": "以常備食材做成的「味噌煮鯛魚片」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 91,
+    "name": "照燒雞腿丁",
+    "estimatedCost": 60,
+    "servings": 3,
+    "duration": 21,
+    "tags": [
+      "省錢",
+      "快速",
+      "家常"
+    ],
+    "summary": "以常備食材做成的「照燒雞腿丁」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 92,
+    "name": "照燒豬梅花片",
+    "estimatedCost": 70,
+    "servings": 4,
+    "duration": 22,
+    "tags": [
+      "省錢",
+      "快速",
+      "在地"
+    ],
+    "summary": "以常備食材做成的「照燒豬梅花片」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 93,
+    "name": "照燒牛腩條",
+    "estimatedCost": 80,
+    "servings": 2,
+    "duration": 23,
+    "tags": [
+      "省錢",
+      "快速",
+      "家常"
+    ],
+    "summary": "以常備食材做成的「照燒牛腩條」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 94,
+    "name": "照燒嫩豆腐",
+    "estimatedCost": 90,
+    "servings": 3,
+    "duration": 24,
+    "tags": [
+      "省錢",
+      "快速",
+      "在地"
+    ],
+    "summary": "以常備食材做成的「照燒嫩豆腐」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 95,
+    "name": "照燒茄子段",
+    "estimatedCost": 100,
+    "servings": 4,
+    "duration": 25,
+    "tags": [
+      "省錢",
+      "快速",
+      "家常"
+    ],
+    "summary": "以常備食材做成的「照燒茄子段」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 96,
+    "name": "照燒高麗菜",
+    "estimatedCost": 110,
+    "servings": 2,
+    "duration": 26,
+    "tags": [
+      "省錢",
+      "快速",
+      "在地"
+    ],
+    "summary": "以常備食材做成的「照燒高麗菜」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 97,
+    "name": "照燒南瓜塊",
+    "estimatedCost": 120,
+    "servings": 3,
+    "duration": 27,
+    "tags": [
+      "省錢",
+      "快速",
+      "家常"
+    ],
+    "summary": "以常備食材做成的「照燒南瓜塊」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 98,
+    "name": "照燒雞腿排",
+    "estimatedCost": 130,
+    "servings": 4,
+    "duration": 28,
+    "tags": [
+      "省錢",
+      "快速",
+      "在地"
+    ],
+    "summary": "以常備食材做成的「照燒雞腿排」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 99,
+    "name": "照燒鮮菇",
+    "estimatedCost": 140,
+    "servings": 2,
+    "duration": 29,
+    "tags": [
+      "省錢",
+      "快速",
+      "家常"
+    ],
+    "summary": "以常備食材做成的「照燒鮮菇」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 100,
+    "name": "照燒鯛魚片",
+    "estimatedCost": 150,
+    "servings": 3,
+    "duration": 10,
+    "tags": [
+      "省錢",
+      "快速",
+      "在地"
+    ],
+    "summary": "以常備食材做成的「照燒鯛魚片」，適合月底省錢又想吃得飽。"
+  },
+  {
+    "id": 101,
+    "name": "鮪魚玉米吐司",
+    "estimatedCost": 45,
+    "servings": 1,
+    "duration": 8,
+    "tags": [
+      "早餐",
+      "快速料理",
+      "家常"
+    ],
+    "summary": "吐司夾入鮪魚與玉米，5~10分鐘就能完成的飽足早餐。"
+  },
+  {
+    "id": 102,
+    "name": "蔥花蛋餅卷",
+    "estimatedCost": 40,
+    "servings": 2,
+    "duration": 12,
+    "tags": [
+      "早餐",
+      "家常"
+    ],
+    "summary": "用蛋餅皮包入蔥花蛋，外酥內嫩，適合忙碌早晨。"
+  },
+  {
+    "id": 103,
+    "name": "花生香蕉燕麥粥",
+    "estimatedCost": 35,
+    "servings": 2,
+    "duration": 10,
+    "tags": [
+      "早餐",
+      "健康餐",
+      "素食"
+    ],
+    "summary": "燕麥搭配香蕉與花生醬，甜度自然、營養均衡。"
+  },
+  {
+    "id": 104,
+    "name": "地瓜優格堅果碗",
+    "estimatedCost": 55,
+    "servings": 1,
+    "duration": 10,
+    "tags": [
+      "早餐",
+      "健康餐",
+      "素食"
+    ],
+    "summary": "蒸地瓜配優格與堅果，蛋白質與纖維一次到位。"
+  },
+  {
+    "id": 105,
+    "name": "起司火腿炒蛋",
+    "estimatedCost": 60,
+    "servings": 2,
+    "duration": 9,
+    "tags": [
+      "早餐",
+      "快速料理"
+    ],
+    "summary": "炒蛋加入起司與火腿，香氣濃郁、上桌快。"
+  },
+  {
+    "id": 106,
+    "name": "味噌豆腐湯泡飯",
+    "estimatedCost": 40,
+    "servings": 1,
+    "duration": 10,
+    "tags": [
+      "早餐",
+      "快速料理",
+      "健康餐"
+    ],
+    "summary": "味噌湯加白飯做成湯泡飯，清爽暖胃。"
+  },
+  {
+    "id": 107,
+    "name": "蘋果肉桂鬆餅",
+    "estimatedCost": 80,
+    "servings": 2,
+    "duration": 20,
+    "tags": [
+      "早餐",
+      "甜點"
+    ],
+    "summary": "鬆餅加入蘋果與肉桂香，早餐也能很療癒。"
+  },
+  {
+    "id": 108,
+    "name": "鹹豆漿蛋花",
+    "estimatedCost": 35,
+    "servings": 2,
+    "duration": 12,
+    "tags": [
+      "早餐",
+      "家常"
+    ],
+    "summary": "用醋與醬油調出鹹豆漿，打入蛋花更滑順。"
+  },
+  {
+    "id": 109,
+    "name": "香蒜奶油菇吐司",
+    "estimatedCost": 50,
+    "servings": 1,
+    "duration": 10,
+    "tags": [
+      "早餐",
+      "素食",
+      "快速料理"
+    ],
+    "summary": "蘑菇用奶油蒜香快炒，鋪吐司上立刻升級。"
+  },
+  {
+    "id": 110,
+    "name": "黑芝麻豆奶",
+    "estimatedCost": 30,
+    "servings": 2,
+    "duration": 8,
+    "tags": [
+      "早餐",
+      "飲品",
+      "健康餐",
+      "素食"
+    ],
+    "summary": "黑芝麻與豆奶打成濃香飲品，補鈣又順口。"
+  },
+  {
+    "id": 111,
+    "name": "咖哩雞肉便當",
+    "estimatedCost": 110,
+    "servings": 2,
+    "duration": 25,
+    "tags": [
+      "午餐",
+      "家常"
+    ],
+    "summary": "咖哩醬煮雞肉配飯，帶便當方便又耐吃。"
+  },
+  {
+    "id": 112,
+    "name": "蒜香青菜拌麵",
+    "estimatedCost": 55,
+    "servings": 1,
+    "duration": 12,
+    "tags": [
+      "午餐",
+      "素食",
+      "快速料理"
+    ],
+    "summary": "麵條拌上蒜香與燙青菜，簡單卻很有味道。"
+  },
+  {
+    "id": 113,
+    "name": "照燒豬肉丼",
+    "estimatedCost": 95,
+    "servings": 2,
+    "duration": 18,
+    "tags": [
+      "午餐",
+      "省錢",
+      "家常"
+    ],
+    "summary": "豬肉片用照燒醬快速煮，配飯就是丼飯。"
+  },
+  {
+    "id": 114,
+    "name": "番茄鮪魚義大利麵",
+    "estimatedCost": 100,
+    "servings": 2,
+    "duration": 15,
+    "tags": [
+      "午餐",
+      "快速料理"
+    ],
+    "summary": "罐頭鮪魚加番茄醬做義大利麵，零失敗快手。"
+  },
+  {
+    "id": 115,
+    "name": "韓式泡菜豆腐鍋",
+    "estimatedCost": 90,
+    "servings": 2,
+    "duration": 20,
+    "tags": [
+      "午餐",
+      "健康餐"
+    ],
+    "summary": "泡菜加豆腐與蔬菜煮鍋物，暖身又下飯。"
+  },
+  {
+    "id": 116,
+    "name": "雞胸蔬菜沙拉盒",
+    "estimatedCost": 120,
+    "servings": 2,
+    "duration": 15,
+    "tags": [
+      "午餐",
+      "健康餐",
+      "快速料理"
+    ],
+    "summary": "雞胸搭配多色蔬菜，做成一盒帶走的沙拉。"
+  },
+  {
+    "id": 117,
+    "name": "日式冷蕎麥麵",
+    "estimatedCost": 70,
+    "servings": 1,
+    "duration": 12,
+    "tags": [
+      "午餐",
+      "健康餐",
+      "快速料理",
+      "素食"
+    ],
+    "summary": "冷蕎麥麵配醬汁與海苔，清爽不油膩。"
+  },
+  {
+    "id": 118,
+    "name": "蛋沙拉三明治",
+    "estimatedCost": 60,
+    "servings": 2,
+    "duration": 10,
+    "tags": [
+      "午餐",
+      "快速料理"
+    ],
+    "summary": "水煮蛋拌美乃滋做蛋沙拉，夾吐司即食。"
+  },
+  {
+    "id": 119,
+    "name": "麻婆豆腐",
+    "estimatedCost": 90,
+    "servings": 3,
+    "duration": 18,
+    "tags": [
+      "晚餐",
+      "家常"
+    ],
+    "summary": "豆腐加絞肉與豆瓣醬，麻辣開胃的下飯菜。"
+  },
+  {
+    "id": 120,
+    "name": "清蒸檸檬魚",
+    "estimatedCost": 160,
+    "servings": 3,
+    "duration": 20,
+    "tags": [
+      "晚餐",
+      "健康餐"
+    ],
+    "summary": "魚片清蒸後淋檸檬汁與蒜蓉，清爽不膩。"
+  },
+  {
+    "id": 121,
+    "name": "蒜香奶油白蝦",
+    "estimatedCost": 180,
+    "servings": 2,
+    "duration": 15,
+    "tags": [
+      "晚餐",
+      "熱門食譜"
+    ],
+    "summary": "白蝦用蒜香奶油煎炒，香氣爆棚的家常海鮮。"
+  },
+  {
+    "id": 122,
+    "name": "蔥爆牛肉",
+    "estimatedCost": 170,
+    "servings": 3,
+    "duration": 12,
+    "tags": [
+      "晚餐",
+      "家常"
+    ],
+    "summary": "牛肉片大火快炒配蔥段，口感嫩又下飯。"
+  },
+  {
+    "id": 123,
+    "name": "香煎鯖魚與時蔬",
+    "estimatedCost": 150,
+    "servings": 2,
+    "duration": 18,
+    "tags": [
+      "晚餐",
+      "健康餐"
+    ],
+    "summary": "鯖魚香煎搭配燙時蔬，簡單卻營養。"
+  },
+  {
+    "id": 124,
+    "name": "紅燒豆腐燴白菜",
+    "estimatedCost": 70,
+    "servings": 3,
+    "duration": 20,
+    "tags": [
+      "晚餐",
+      "素食",
+      "家常"
+    ],
+    "summary": "白菜與豆腐用紅燒醬汁燴煮，暖心又省錢。"
+  },
+  {
+    "id": 125,
+    "name": "蒜蓉粉絲蒸扇貝",
+    "estimatedCost": 190,
+    "servings": 2,
+    "duration": 22,
+    "tags": [
+      "晚餐",
+      "熱門食譜"
+    ],
+    "summary": "扇貝鋪粉絲蒸熟後淋蒜蓉，宴客感十足。"
+  },
+  {
+    "id": 126,
+    "name": "味噌鮭魚湯",
+    "estimatedCost": 160,
+    "servings": 3,
+    "duration": 20,
+    "tags": [
+      "晚餐",
+      "健康餐"
+    ],
+    "summary": "味噌湯底加入鮭魚與豆腐，鮮甜好喝。"
+  },
+  {
+    "id": 127,
+    "name": "胡椒豬肚雞湯",
+    "estimatedCost": 220,
+    "servings": 4,
+    "duration": 35,
+    "tags": [
+      "晚餐",
+      "家常"
+    ],
+    "summary": "胡椒香氣濃郁的豬肚雞湯，寒冷天氣最適合。"
+  },
+  {
+    "id": 128,
+    "name": "青椒炒杏鮑菇",
+    "estimatedCost": 60,
+    "servings": 2,
+    "duration": 12,
+    "tags": [
+      "晚餐",
+      "素食",
+      "快速料理"
+    ],
+    "summary": "杏鮑菇與青椒快炒，口感脆嫩、超下飯。"
+  },
+  {
+    "id": 129,
+    "name": "芒果西米露",
+    "estimatedCost": 90,
+    "servings": 2,
+    "duration": 15,
+    "tags": [
+      "甜點",
+      "飲品"
+    ],
+    "summary": "西米煮到透明，拌入芒果與椰奶，冰涼香甜。"
+  },
+  {
+    "id": 130,
+    "name": "黑糖珍珠鮮奶",
+    "estimatedCost": 70,
+    "servings": 2,
+    "duration": 20,
+    "tags": [
+      "甜點",
+      "飲品",
+      "熱門食譜"
+    ],
+    "summary": "黑糖煮珍珠後加鮮奶，甜香有嚼勁。"
+  },
+  {
+    "id": 131,
+    "name": "抹茶紅豆優格杯",
+    "estimatedCost": 80,
+    "servings": 1,
+    "duration": 8,
+    "tags": [
+      "甜點",
+      "健康餐"
+    ],
+    "summary": "優格加抹茶與紅豆，甜點也能清爽低負擔。"
+  },
+  {
+    "id": 132,
+    "name": "烤布蕾",
+    "estimatedCost": 120,
+    "servings": 3,
+    "duration": 30,
+    "tags": [
+      "甜點",
+      "熱門食譜"
+    ],
+    "summary": "蛋奶液烤至凝固，再灑糖炙燒出脆殼。"
+  },
+  {
+    "id": 133,
+    "name": "香蕉巧克力杯子蛋糕",
+    "estimatedCost": 110,
+    "servings": 4,
+    "duration": 28,
+    "tags": [
+      "甜點",
+      "簡單"
+    ],
+    "summary": "熟香蕉加可可做杯子蛋糕，濕潤香濃。"
+  },
+  {
+    "id": 134,
+    "name": "豆花加花生糖水",
+    "estimatedCost": 60,
+    "servings": 3,
+    "duration": 20,
+    "tags": [
+      "甜點",
+      "素食"
+    ],
+    "summary": "滑嫩豆花配花生糖水，傳統甜品自己做。"
+  },
+  {
+    "id": 135,
+    "name": "檸檬愛玉",
+    "estimatedCost": 50,
+    "servings": 2,
+    "duration": 10,
+    "tags": [
+      "甜點",
+      "飲品",
+      "素食"
+    ],
+    "summary": "愛玉加檸檬汁與蜂蜜，酸甜解膩。"
+  },
+  {
+    "id": 136,
+    "name": "地瓜球",
+    "estimatedCost": 70,
+    "servings": 3,
+    "duration": 25,
+    "tags": [
+      "甜點",
+      "簡單"
+    ],
+    "summary": "地瓜泥揉成球油炸膨起，外酥內Q。"
+  },
+  {
+    "id": 137,
+    "name": "冰美式咖啡",
+    "estimatedCost": 40,
+    "servings": 1,
+    "duration": 5,
+    "tags": [
+      "飲品",
+      "快速料理"
+    ],
+    "summary": "濃縮咖啡加冰水，清爽提神。"
+  },
+  {
+    "id": 138,
+    "name": "蜂蜜檸檬水",
+    "estimatedCost": 25,
+    "servings": 2,
+    "duration": 5,
+    "tags": [
+      "飲品",
+      "健康餐",
+      "快速料理",
+      "素食"
+    ],
+    "summary": "檸檬加蜂蜜與水，簡單做出清爽飲品。"
+  },
+  {
+    "id": 139,
+    "name": "薑汁黑糖茶",
+    "estimatedCost": 30,
+    "servings": 2,
+    "duration": 8,
+    "tags": [
+      "飲品",
+      "健康餐",
+      "素食"
+    ],
+    "summary": "黑糖與薑片煮成熱飲，暖身又順口。"
+  },
+  {
+    "id": 140,
+    "name": "紅棗枸杞茶",
+    "estimatedCost": 35,
+    "servings": 2,
+    "duration": 10,
+    "tags": [
+      "飲品",
+      "健康餐",
+      "素食"
+    ],
+    "summary": "紅棗枸杞泡煮，溫和不刺激。"
+  },
+  {
+    "id": 141,
+    "name": "香蕉牛奶",
+    "estimatedCost": 35,
+    "servings": 1,
+    "duration": 5,
+    "tags": [
+      "飲品",
+      "早餐",
+      "快速料理"
+    ],
+    "summary": "香蕉加牛奶打成奶昔，滑順飽足。"
+  },
+  {
+    "id": 142,
+    "name": "西瓜薄荷冰沙",
+    "estimatedCost": 55,
+    "servings": 2,
+    "duration": 8,
+    "tags": [
+      "飲品",
+      "甜點",
+      "快速料理",
+      "素食"
+    ],
+    "summary": "西瓜與薄荷打冰沙，消暑解渴。"
+  },
+  {
+    "id": 143,
+    "name": "塔香茄子",
+    "estimatedCost": 60,
+    "servings": 3,
+    "duration": 18,
+    "tags": [
+      "素食",
+      "晚餐",
+      "家常"
+    ],
+    "summary": "茄子配九層塔與醬油快炒，香氣十足。"
+  },
+  {
+    "id": 144,
+    "name": "奶油南瓜濃湯",
+    "estimatedCost": 80,
+    "servings": 3,
+    "duration": 25,
+    "tags": [
+      "素食",
+      "健康餐"
+    ],
+    "summary": "南瓜煮軟打成濃湯，奶香滑順。"
+  },
+  {
+    "id": 145,
+    "name": "日式煮物（白蘿蔔+蒟蒻）",
+    "estimatedCost": 70,
+    "servings": 3,
+    "duration": 30,
+    "tags": [
+      "素食",
+      "健康餐",
+      "家常"
+    ],
+    "summary": "用醬油高湯慢煮白蘿蔔與蒟蒻，入味耐吃。"
+  },
+  {
+    "id": 146,
+    "name": "涼拌小黃瓜",
+    "estimatedCost": 35,
+    "servings": 2,
+    "duration": 8,
+    "tags": [
+      "素食",
+      "快速料理",
+      "健康餐"
+    ],
+    "summary": "小黃瓜拍碎拌蒜與醋，清脆開胃。"
+  },
+  {
+    "id": 147,
+    "name": "五分鐘奶油蒜香玉米",
+    "estimatedCost": 40,
+    "servings": 2,
+    "duration": 5,
+    "tags": [
+      "快速料理",
+      "素食"
+    ],
+    "summary": "玉米粒拌奶油蒜香快炒，5分鐘上桌。"
+  },
+  {
+    "id": 148,
+    "name": "微波蒸蛋",
+    "estimatedCost": 25,
+    "servings": 1,
+    "duration": 6,
+    "tags": [
+      "快速料理",
+      "早餐",
+      "健康餐"
+    ],
+    "summary": "蛋液加水調匀微波，口感嫩滑不失敗。"
+  },
+  {
+    "id": 149,
+    "name": "藜麥鮭魚沙拉",
+    "estimatedCost": 180,
+    "servings": 2,
+    "duration": 20,
+    "tags": [
+      "健康餐",
+      "午餐"
+    ],
+    "summary": "藜麥配鮭魚與蔬菜，蛋白質與好油脂兼具。"
+  },
+  {
+    "id": 150,
+    "name": "蒸雞胸與花椰菜",
+    "estimatedCost": 120,
+    "servings": 2,
+    "duration": 18,
+    "tags": [
+      "健康餐",
+      "晚餐",
+      "快速料理"
+    ],
+    "summary": "雞胸蒸熟搭配花椰菜，低油高蛋白。"
+  }
+]

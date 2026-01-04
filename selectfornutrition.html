@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>選擇食譜做營養分析</title>
+  <!-- 直接用 budget.css -->
+  <link rel="stylesheet" href="./css/budget.css" />
+</head>
+<body>
+  <header>
+    <div class="nav" role="navigation" aria-label="主導覽">
+      <a href="./index.html" class="brand" aria-label="返回首頁">
+        <span class="brand__logo" aria-hidden="true"></span><span>CookBook</span>
+      </a>
+      <div class="nav__links">
+        <a href="./index.html">首頁</a>
+        <a aria-current="page" href="#">營養分析</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>先選一道食譜，再做營養成分估算</h1>
+      <p>輸入你的預算（可選），從食譜庫挑一份，系統會把食材/步驟寫入本機，並跳到 nutrition.html。</p>
+    </section>
+
+    <section class="form-card">
+      <!-- 直接沿用 budgetForm / budget / status 等 id，方便沿用 budget.js 寫法 -->
+      <form id="budgetForm" class="form-row">
+        <div>
+          <label for="budget">預算（新台幣，可選）</label>
+          <input id="budget" name="budget" type="number" min="0" placeholder="例如 150" />
+        </div>
+        <button type="submit">開始篩選</button>
+      </form>
+      <p id="status" class="status">載入中…</p>
+    </section>
+
+    <section>
+      <div class="grid" id="recipeList" aria-live="polite"></div>
+    </section>
+
+    <section class="selection" aria-live="polite">
+      <div class="selection__inner">
+        <div class="save-row">
+          <div class="savecontent">
+            <h2>已選擇的食譜</h2>
+            <div id="selection"></div>
+          </div>
+          <!-- 同 id：saveBtn -->
+          <button id="saveBtn" type="button">進入營養分析</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 新 JS：最後跳 nutrition.html -->
+  <script src="./js/selectfornutrition.js"></script>
+</body>
+</html>
